@@ -12,32 +12,32 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      height: auto;
       background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
       overflow-x: hidden;
       overflow-y: auto;
-      padding: 24px 20px;
       -webkit-overflow-scrolling: touch;
     }
 
+    body {
+      padding: 24px 16px 60px;
+    }
+
     .card {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-radius: 24px;
-      padding: 36px 28px;
+      padding: 32px 24px;
       max-width: 420px;
       width: 100%;
-      margin: auto;
+      margin: 0 auto;
       text-align: center;
       box-shadow: 0 20px 50px rgba(255, 105, 135, 0.25);
       position: relative;
       z-index: 10;
-      transition: all 0.4s ease;
     }
 
     .emoji-header {
@@ -106,10 +106,11 @@
     #celebration {
       display: none;
       animation: fadeIn 0.6s ease forwards;
+      padding-bottom: 16px;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.9); }
+      from { opacity: 0; transform: scale(0.95); }
       to { opacity: 1; transform: scale(1); }
     }
 
@@ -205,7 +206,6 @@ Stay happy, stay blessed and keep being my favourite person.
     const questionScreen = document.getElementById('question-screen');
     const celebration = document.getElementById('celebration');
 
-    // Playful messages that appear each time she tries to tap "No"
     const teaseMessages = [
       "Nice try! That button is broken 😜",
       "Are you sure? Look how shiny the Yes button is!",
@@ -217,10 +217,8 @@ Stay happy, stay blessed and keep being my favourite person.
     let attemptCount = 0;
 
     function moveButton() {
-      // Switch to fixed positioning on first interaction so it can fly anywhere on screen
       noBtn.style.position = 'fixed';
 
-      // Keep button safely inside the visible phone/desktop screen
       const padding = 20;
       const maxX = window.innerWidth - noBtn.offsetWidth - padding;
       const maxY = window.innerHeight - noBtn.offsetHeight - padding;
@@ -231,7 +229,6 @@ Stay happy, stay blessed and keep being my favourite person.
       noBtn.style.left = randomX + 'px';
       noBtn.style.top = randomY + 'px';
 
-      // Update teasing text & slightly grow the "Yes" button
       subtext.textContent = teaseMessages[attemptCount % teaseMessages.length];
       attemptCount++;
 
@@ -239,24 +236,21 @@ Stay happy, stay blessed and keep being my favourite person.
       yesBtn.style.transform = `scale(${currentScale})`;
     }
 
-    // Trigger runaway on desktop hover AND mobile touch
     noBtn.addEventListener('mouseover', moveButton);
     noBtn.addEventListener('touchstart', function (e) {
-      e.preventDefault(); // Prevents accidental click on mobile
+      e.preventDefault();
       moveButton();
     });
     noBtn.addEventListener('click', moveButton);
 
-    // Reveal the birthday message + confetti when "Yes" is clicked
     yesBtn.addEventListener('click', () => {
       questionScreen.style.display = 'none';
       noBtn.style.display = 'none';
       celebration.style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo(0, 0);
       startConfetti();
     });
 
-    // Lightweight built-in confetti animation (no external libraries needed)
     function startConfetti() {
       const canvas = document.getElementById('confetti-canvas');
       const ctx = canvas.getContext('2d');
